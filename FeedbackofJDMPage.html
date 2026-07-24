@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDM Culture Hub - Feedback</title>
+    <link rel="stylesheet" href="FeedbackPageStyle.css">
+</head>
+<body>
+
+    <div class="bg-grid-overlay"></div>
+
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span class="logo-white">3</span><span class="logo-red">J'S</span></a>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="HistoryofJDMPage.html" class="nav-link">History</a>
+            <a href="StylesofJDMPage.html" class="nav-link">Styles</a>
+            <a href="CarsofJDMPage.html" class="nav-link">Cars</a>
+            <a href="FeedbackofJDMPage.html" class="nav-link active">Feedback</a>
+        </div>
+    </nav>
+
+    <header class="hero-feedback">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="sub-title">Japanese Automotive Culture</span>
+            <h2>Share Your Feedback</h2>
+            <p>Whether you're a lifelong enthusiast or just discovering JDM culture, we'd love to hear your thoughts. Help us improve this hub with your suggestions, corrections, and ideas.</p>
+        </div>
+    </header>
+
+    <main class="content-container">
+
+        <div class="card feedback-card">
+            <span class="card-badge">Contact Form</span>
+            <h3>Tell Us What You Think</h3>
+
+            <form class="feedback-form" action="#" method="POST">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic">What's this about?</label>
+                    <select id="topic" name="topic">
+                        <option value="general">General Feedback</option>
+                        <option value="content">Content Correction</option>
+                        <option value="suggestion">Suggestion / Idea</option>
+                        <option value="bug">Website Bug</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>How would you rate this site?</label>
+                    <div class="rating-group">
+                        <input type="radio" id="r1" name="rating" value="1"><label for="r1" class="rating-label">1</label>
+                        <input type="radio" id="r2" name="rating" value="2"><label for="r2" class="rating-label">2</label>
+                        <input type="radio" id="r3" name="rating" value="3"><label for="r3" class="rating-label">3</label>
+                        <input type="radio" id="r4" name="rating" value="4"><label for="r4" class="rating-label">4</label>
+                        <input type="radio" id="r5" name="rating" value="5"><label for="r5" class="rating-label">5</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Let us know your thoughts..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Feedback</button>
+
+            </form>
+        </div>
+
+        <div class="card info-mini-card">
+            <span class="card-badge">Get In Touch</span>
+            <h3>Other Ways to Reach Us</h3>
+            <p>Prefer a different channel? Reach out through our community forums or social media pages, and a member of the JDM Culture Hub team will get back to you as soon as possible.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 JDM Culture Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

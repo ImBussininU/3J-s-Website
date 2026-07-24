@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* PAGE TRANSITIONS (FADE OUT, THEN FADE IN) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+::view-transition-old(root) {
+    animation: 0.3s ease-in both fade-out;
+}
+
+::view-transition-new(root) {
+    animation: 0.3s 0.3s ease-in both fade-in;
+}
+
+@keyframes fade-out {
+    to { opacity: 0; }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+:root {
+    --bg-color: #070708;
+    --panel-dark: #111113;
+    --border-dark: #222226;
+    --text-pure-white: #ffffff;
+    --text-grey-light: #cccccc;
+    --text-grey-muted: #66666e;
+    --mono-accent: #ffffff;
+    --mono-button-hover: #1c1c1f;
+    --accent-red: #e50914; 
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-pure-white);
+    line-height: 1.6;
+}
+
+.bg-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* NAVIGATION */
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: rgba(7, 7, 8, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 32px;
+}
+
+.nav-link {
+    color: var(--text-grey-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-pure-white);
+}
+
+/* LOGO */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.7rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    margin-right: 4px;
+}
+
+.logo-white {
+    color: var(--text-pure-white);
+}
+
+.logo-red {
+    color: var(--accent-red);
+}
+
+/* HERO SECTION - Smoothly fades into the main body background */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 24px;
+    -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+/* BACKGROUND SLIDER - a filmstrip of 4 images (3 real + a repeat of the first)
+   that scrolls left forever. Because the last frame is a duplicate of the
+   first, the loop point is invisible and it never has to "pause and reset". */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.hero-slider-track {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    animation: hero-slide-loop 18s ease-in-out infinite;
+}
+
+.hero-slide {
+    flex: 0 0 25%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Each image holds still for 5s, then takes 1s to slide to the next.
+   3 images x (5s hold + 1s slide) = 18s total loop. */
+@keyframes hero-slide-loop {
+    0%      { transform: translateX(0%); }    /* image 1 holds */
+    27.78%  { transform: translateX(0%); }
+    33.33%  { transform: translateX(-25%); }   /* image 2 holds */
+    61.11%  { transform: translateX(-25%); }
+    66.67%  { transform: translateX(-50%); }   /* image 3 holds */
+    94.44%  { transform: translateX(-50%); }
+    100%    { transform: translateX(-75%); }   /* slides to duplicate of image 1, loop restarts seamlessly */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(7, 7, 8, 0.2) 0%, rgba(7, 7, 8, 0.8) 100%);
+    z-index: 3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 4;
+    max-width: 700px;
+}
+
+.hero-content .sub-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--text-pure-white);
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-grey-light);
+    margin-bottom: 36px;
+    font-weight: 400;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--mono-accent);
+    color: #000000;
+    padding: 14px 32px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #e2e2e5;
+    transform: translateY(-2px);
+}
+
+/* CONTENT PANELS */
+.content-container {
+    max-width: 850px;
+    margin: -60px auto 100px auto;
+    position: relative;
+    z-index: 10;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.info-card {
+    background-color: var(--panel-dark);
+    border: 1px solid var(--border-dark);
+    border-left: 4px solid transparent;
+    border-radius: 8px;
+    padding: 40px;
+    transition: border-left-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.info-card:hover {
+    border-left-color: var(--accent-red);
+    transform: scale(1.015);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.card-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background-color: rgba(229, 9, 20, 0.1);
+    color: var(--accent-red);
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.info-card h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 28px;
+    letter-spacing: -0.5px;
+}
+
+/* SEAMLESS BOX IMAGES - Text-Safe Method */
+.image-banner-box {
+    position: relative;
+    width: 100%;
+    height: 275px;
+    background-color: var(--panel-dark);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    border-radius: 6px;
+    margin-bottom: 22px;
+    display: flex;
+    /* Changed from center to flex-end to push content to the bottom */
+    align-items: flex-end; 
+    justify-content: center;
+    overflow: hidden;
+}
+
+.banner-fade-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 15%, rgba(17, 17, 19, 0.6) 60%, var(--panel-dark) 100%);
+    z-index: 1;
+}
+
+.banner-text-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-bottom: 25px;
+    width: 100%;
+}
+
+.banner-text-content .banner-sub {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.banner-text-content h4 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-pure-white);
+}
+
+.info-card p {
+    color: var(--text-grey-light);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid var(--border-dark);
+    background-color: #070708;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.footer-container p {
+    font-size: 0.8rem;
+    color: var(--text-grey-muted);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .info-card { padding: 24px; }
+    .info-card h3 { font-size: 1.5rem; }
+    .image-banner-box { height: 200px; }
+    .content-container { margin-top: -30px; }
+}
